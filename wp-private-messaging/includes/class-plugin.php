@@ -36,6 +36,7 @@ class Plugin {
         $this->load_textdomain();
 
         $this->register_rest_routes();
+        $this->register_frontend();
     }
 
     /**
@@ -71,6 +72,15 @@ class Plugin {
         if ( (int) get_option( 'wpm_db_version', 0 ) < WPM_DB_VERSION ) {
             ( new Database\Migrator() )->run();
         }
+    }
+
+    /**
+     * Registers the frontend shortcode and assets.
+     *
+     * @since 0.1.0
+     */
+    private function register_frontend(): void {
+        ( new Frontend\Frontend() )->register();
     }
 
     /**

@@ -1,0 +1,435 @@
+/**
+ * WP Private Messaging — frontend styles.
+ *
+ * Uses CSS custom properties for theming. Override any --wpm-* variable in
+ * your theme's stylesheet to customise the appearance without touching this file.
+ *
+ * @since 0.1.0
+ */
+
+/* -------------------------------------------------------------------------
+   Custom properties (theme tokens)
+   ---------------------------------------------------------------------- */
+
+:root {
+	--wpm-primary:            #0073aa;
+	--wpm-primary-dark:       #005a87;
+	--wpm-bubble-mine-bg:     #0073aa;
+	--wpm-bubble-mine-text:   #ffffff;
+	--wpm-bubble-theirs-bg:   #f0f0f1;
+	--wpm-bubble-theirs-text: #1d2327;
+	--wpm-border:             #dcdcde;
+	--wpm-radius:             8px;
+	--wpm-font-size:          0.9375rem; /* 15px */
+	--wpm-thread-height:      480px;
+}
+
+/* -------------------------------------------------------------------------
+   Wrapper
+   ---------------------------------------------------------------------- */
+
+.wpm-wrap {
+	max-width: 680px;
+	margin: 0 auto;
+	font-size: var( --wpm-font-size );
+	font-family: inherit;
+	color: inherit;
+}
+
+/* -------------------------------------------------------------------------
+   Utility
+   ---------------------------------------------------------------------- */
+
+.wpm-notice,
+.wpm-empty {
+	color: #646970;
+	text-align: center;
+	padding: 2rem 1rem;
+}
+
+/* -------------------------------------------------------------------------
+   Shared button
+   ---------------------------------------------------------------------- */
+
+.wpm-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.45rem 1rem;
+	background: var( --wpm-primary );
+	color: #fff;
+	border: none;
+	border-radius: calc( var( --wpm-radius ) / 2 );
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	text-decoration: none;
+	transition: background 0.15s;
+}
+
+.wpm-btn:hover,
+.wpm-btn:focus-visible {
+	background: var( --wpm-primary-dark );
+	outline: 2px solid var( --wpm-primary );
+	outline-offset: 2px;
+}
+
+.wpm-btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/* -------------------------------------------------------------------------
+   Inbox header
+   ---------------------------------------------------------------------- */
+
+.wpm-inbox-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+
+.wpm-inbox-title {
+	margin: 0;
+	font-size: 1.25rem;
+}
+
+/* -------------------------------------------------------------------------
+   New message panel
+   ---------------------------------------------------------------------- */
+
+.wpm-new-msg-panel {
+	margin-bottom: 1rem;
+	padding: 1rem;
+	border: 1px solid var( --wpm-border );
+	border-radius: var( --wpm-radius );
+	background: #f9f9f9;
+}
+
+.wpm-label {
+	display: block;
+	margin-bottom: 0.4rem;
+	font-weight: 500;
+	font-size: 0.875rem;
+}
+
+.wpm-input {
+	width: 100%;
+	padding: 0.45rem 0.75rem;
+	border: 1px solid var( --wpm-border );
+	border-radius: calc( var( --wpm-radius ) / 2 );
+	font-size: 0.9375rem;
+	box-sizing: border-box;
+}
+
+.wpm-user-results {
+	list-style: none;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	border: 1px solid var( --wpm-border );
+	border-radius: calc( var( --wpm-radius ) / 2 );
+	background: #fff;
+	overflow: hidden;
+}
+
+.wpm-user-result {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.6rem 0.75rem;
+	cursor: pointer;
+	border-bottom: 1px solid var( --wpm-border );
+}
+
+.wpm-user-result:last-child {
+	border-bottom: none;
+}
+
+.wpm-user-result:hover,
+.wpm-user-result:focus {
+	background: #f0f6fc;
+}
+
+.wpm-user-result--empty {
+	cursor: default;
+	color: #646970;
+}
+
+/* -------------------------------------------------------------------------
+   Conversation list
+   ---------------------------------------------------------------------- */
+
+.wpm-convo-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var( --wpm-border );
+	border-radius: var( --wpm-radius );
+	overflow: hidden;
+}
+
+.wpm-convo-item {
+	border-bottom: 1px solid var( --wpm-border );
+}
+
+.wpm-convo-item:last-child {
+	border-bottom: none;
+}
+
+.wpm-convo-item--unread .wpm-convo-name {
+	font-weight: 700;
+}
+
+.wpm-convo-link {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.85rem 1rem;
+	text-decoration: none;
+	color: inherit;
+	transition: background 0.12s;
+}
+
+.wpm-convo-link:hover,
+.wpm-convo-link:focus-visible {
+	background: #f6f7f7;
+	outline: none;
+}
+
+.wpm-convo-body {
+	flex: 1;
+	min-width: 0; /* Allows text-overflow to work inside a flex child. */
+}
+
+.wpm-convo-name {
+	display: block;
+	font-size: 0.9375rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.wpm-convo-preview {
+	display: block;
+	font-size: 0.8125rem;
+	color: #646970;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin-top: 0.15rem;
+}
+
+/* -------------------------------------------------------------------------
+   Avatar
+   ---------------------------------------------------------------------- */
+
+.wpm-avatar {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.wpm-avatar--sm {
+	width: 32px;
+	height: 32px;
+}
+
+/* -------------------------------------------------------------------------
+   Unread badge
+   ---------------------------------------------------------------------- */
+
+.wpm-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.4rem;
+	height: 1.4rem;
+	padding: 0 0.4rem;
+	background: var( --wpm-primary );
+	color: #fff;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Conversation thread nav
+   ---------------------------------------------------------------------- */
+
+.wpm-thread-nav {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 0.75rem;
+}
+
+.wpm-back-link {
+	font-size: 0.875rem;
+	color: var( --wpm-primary );
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.wpm-back-link:hover {
+	text-decoration: underline;
+}
+
+.wpm-thread-title {
+	font-weight: 600;
+	font-size: 1rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+   Thread wrap
+   ---------------------------------------------------------------------- */
+
+.wpm-thread-wrap {
+	border: 1px solid var( --wpm-border );
+	border-radius: var( --wpm-radius );
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+/* -------------------------------------------------------------------------
+   Message thread
+   ---------------------------------------------------------------------- */
+
+.wpm-thread {
+	flex: 1;
+	min-height: 200px;
+	max-height: var( --wpm-thread-height );
+	overflow-y: auto;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	scroll-behavior: smooth;
+}
+
+.wpm-empty--thread {
+	align-self: center;
+	margin: auto 0;
+}
+
+/* -------------------------------------------------------------------------
+   Message bubbles
+   ---------------------------------------------------------------------- */
+
+.wpm-message {
+	max-width: 72%;
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+}
+
+.wpm-message--mine {
+	align-self: flex-end;
+	align-items: flex-end;
+}
+
+.wpm-message--theirs {
+	align-self: flex-start;
+	align-items: flex-start;
+}
+
+.wpm-message__content {
+	margin: 0;
+	padding: 0.55rem 0.8rem;
+	border-radius: var( --wpm-radius );
+	word-break: break-word;
+	white-space: pre-wrap;
+	line-height: 1.45;
+}
+
+.wpm-message--mine .wpm-message__content {
+	background: var( --wpm-bubble-mine-bg );
+	color:      var( --wpm-bubble-mine-text );
+	border-bottom-right-radius: 2px;
+}
+
+.wpm-message--theirs .wpm-message__content {
+	background: var( --wpm-bubble-theirs-bg );
+	color:      var( --wpm-bubble-theirs-text );
+	border-bottom-left-radius: 2px;
+}
+
+.wpm-message__time {
+	font-size: 0.7rem;
+	color: #8c8f94;
+	padding: 0 0.25rem;
+}
+
+/* -------------------------------------------------------------------------
+   Compose form
+   ---------------------------------------------------------------------- */
+
+.wpm-compose {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5rem;
+	padding: 0.75rem;
+	border-top: 1px solid var( --wpm-border );
+	background: #fafafa;
+}
+
+.wpm-compose__textarea {
+	flex: 1;
+	resize: none;
+	padding: 0.5rem 0.65rem;
+	border: 1px solid var( --wpm-border );
+	border-radius: calc( var( --wpm-radius ) / 2 );
+	font-family: inherit;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+	min-height: 2.5rem;
+	max-height: 8rem;
+	transition: border-color 0.15s;
+}
+
+.wpm-compose__textarea:focus {
+	border-color: var( --wpm-primary );
+	outline: none;
+}
+
+.wpm-btn--send {
+	padding: 0.5rem 1.1rem;
+	flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------------------
+   Inline error
+   ---------------------------------------------------------------------- */
+
+.wpm-error {
+	margin: 0 0 0.5rem;
+	padding: 0.5rem 0.75rem;
+	background: #fcf0f1;
+	border: 1px solid #f86368;
+	border-radius: calc( var( --wpm-radius ) / 2 );
+	color: #b32d2e;
+	font-size: 0.875rem;
+}
+
+/* -------------------------------------------------------------------------
+   Screen-reader utilities
+   ---------------------------------------------------------------------- */
+
+.screen-reader-text {
+	clip: rect( 1px, 1px, 1px, 1px );
+	clip-path: inset( 50% );
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}

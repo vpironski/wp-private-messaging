@@ -237,11 +237,6 @@ class Message {
             array_pop( $rows );
         }
 
-        // Escape content at output boundary — defense in depth even in JSON.
-        foreach ( $rows as $row ) {
-            $row->content = esc_html( $row->content );
-        }
-
         $next_cursor = ! empty( $rows ) ? (int) end( $rows )->id : $after_id;
 
         return [
