@@ -1,0 +1,39 @@
+# Claude Code
+.claude/
+CLAUDE.md
+**/CLAUDE.md
+*.claude.md
+
+# Dependencies
+/vendor/
+/node_modules/
+wp-private-messaging/vendor/
+wp-private-messaging/node_modules/
+
+# Build artifacts
+/build/
+/dist/
+wp-private-messaging/build/
+wp-private-messaging/dist/
+
+# Env & secrets
+.env
+.env.*
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# WordPress / logs
+*.log
+debug.log
+wp-cli.local.yml
+
+# Test artifacts & coverage
+/coverage/
+wp-private-messaging/coverage/
+*.xml.bak
+.sass-cache/
