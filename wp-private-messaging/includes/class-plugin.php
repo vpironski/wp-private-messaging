@@ -35,9 +35,23 @@ class Plugin {
         $this->maybe_migrate();
         $this->load_textdomain();
 
-        // Component hooks are registered here as each component is built.
-        // Example (uncomment when REST controllers exist):
-        // add_action( 'rest_api_init', [ new REST\Controller_Conversations(), 'register_routes' ] );
+        $this->register_rest_routes();
+    }
+
+    /**
+     * Registers all REST API routes.
+     *
+     * @since 0.1.0
+     */
+    private function register_rest_routes(): void {
+        add_action(
+            'rest_api_init',
+            static function (): void {
+                ( new REST\Controller_Conversations() )->register_routes();
+                ( new REST\Controller_Messages() )->register_routes();
+                ( new REST\Controller_Users() )->register_routes();
+            }
+        );
     }
 
     // -------------------------------------------------------------------------
